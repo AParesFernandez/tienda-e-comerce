@@ -1,0 +1,174 @@
+/* public/css/estilos.css */
+
+:root {
+    --color-primario: #2f6f4f;
+    --color-primario-oscuro: #234f38;
+    --color-fondo: #f7f7f5;
+    --color-tarjeta: #ffffff;
+    --color-texto: #2b2b2b;
+    --color-texto-suave: #6b6b6b;
+    --radio-borde: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-primario);
+    color: white;
+    padding: 16px 24px;
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.carrito-resumen {
+    font-size: 0.95rem;
+}
+
+.enlace-vaciar {
+    color: #d8f5e3;
+    margin-left: 10px;
+    text-decoration: underline;
+}
+
+.contenedor {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.panel-filtros {
+    background-color: var(--color-tarjeta);
+    border-radius: var(--radio-borde);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.panel-filtros h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+.formulario-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.formulario-filtros input,
+.formulario-filtros select {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.formulario-filtros button {
+    padding: 8px 16px;
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.formulario-filtros button:hover {
+    background-color: var(--color-primario-oscuro);
+}
+
+.lista-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.tarjeta-producto {
+    background-color: var(--color-tarjeta);
+    border-radius: var(--radio-borde);
+    padding: 16px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-producto h3 {
+    margin: 0 0 4px;
+    font-size: 1.05rem;
+}
+
+.categoria-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    color: var(--color-primario);
+    background-color: #e6f2ea;
+    padding: 2px 8px;
+    border-radius: 999px;
+    width: fit-content;
+    margin-bottom: 8px;
+}
+
+.descripcion {
+    font-size: 0.85rem;
+    color: var(--color-texto-suave);
+    flex-grow: 1;
+}
+
+.precio {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin: 8px 0 2px;
+}
+
+.stock {
+    font-size: 0.8rem;
+    color: var(--color-texto-suave);
+    margin-bottom: 10px;
+}
+
+.formulario-agregar {
+    display: flex;
+    gap: 8px;
+}
+
+.formulario-agregar input[type="number"] {
+    width: 60px;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.formulario-agregar button {
+    flex-grow: 1;
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.formulario-agregar button:disabled {
+    background-color: #bbb;
+    cursor: not-allowed;
+}
+
+.sin-resultados {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--color-texto-suave);
+}
