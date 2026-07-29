@@ -83,4 +83,62 @@ class GestionPedidos
             throw $e;
         }
     }
+
+    /**
+     * Cancela un pedido y repone el stock de sus ítems.
+     * No se permite cancelar pedidos ya cancelados o ya enviados.
+     */
+    public function cancelarPedido(int $idPedido): void
+    {
+        $this->conexion->begin_transaction();
+
+        try {
+            $stmtPedido = $this->conexion->prepare(
+                'SELECT estado FROM pedidos WHERE id = ? FOR UPDATE'
+            );
+            $stmtPedido->bind_param('i', $idPedido);
+            $stmtPedido->execute();
+            $pedido = $stmtPedido->get_result()->fetch_assoc();
+            $stmtPedido->close();
+
+            if (!$pedido) {
+                throw new RuntimeException("El pedido {$idPedido} no existe.");
+            }
+            if ($pedido['estado'] === 'cancelado') {
+                throw new RuntimeException("El pedido {$idPedido} ya está cancelado.");
+            }
+            if ($pedido['estado'] === 'enviado') {
+                throw new RuntimeException("No se puede cancelar un pedido que ya fue enviado.");
+            }
+
+            $stmtItems = $this->conexion->prepare(
+                'SELECT id_producto, cantidad FROM pedido_items WHERE id_pedido = ?'
+            );
+            $stmtItems->bind_param('i', $idPedido);
+            $stmtItems->execute();
+            $items = $stmtItems->get_result()->fetch_all(MYSQLI_ASSOC);
+            $stmtItems->close();
+
+            foreach ($items as $item) {
+                $stmtStock = $this->conexion->prepare(
+                    'UPDATE productos SET stock = stock + ? WHERE id = ?'
+                );
+                $stmtStock->bind_param('ii', $item['cantidad'], $item['id_producto']);
+                $stmtStock->execute();
+                $stmtStock->close();
+            }
+
+            $stmtEstado = $this->conexion->prepare(
+                "UPDATE pedidos SET estado = 'cancelado' WHERE id = ?"
+            );
+            $stmtEstado->bind_param('i', $idPedido);
+            $stmtEstado->execute();
+            $stmtEstado->close();
+
+            $this->conexion->commit();
+        } catch (Throwable $e) {
+            $this->conexion->rollback();
+            throw $e;
+        }
+    }
 }
